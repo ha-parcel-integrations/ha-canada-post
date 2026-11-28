@@ -30,7 +30,10 @@ from custom_components.canada_post.const import (
     SOURCE_ACCOUNT,
     SOURCE_TRACKING,
 )
-from custom_components.canada_post.contents import CONTENTS_STORE_MAX_CODES
+from custom_components.canada_post.contents import (
+    CONTENTS_STORE_MAX_CODES,
+    ContentsStore,
+)
 from custom_components.canada_post.services import async_setup_services
 from custom_components.canada_post.tracking.coordinator import CanadaPostCoordinator
 
@@ -367,6 +370,34 @@ async def test_untrack_parcel_skips_a_hub_that_is_not_loaded(hass):
     entry.mock_state(hass, ConfigEntryState.SETUP_RETRY)
     await _call(hass, "untrack_parcel", {CONF_TRACKING_CODE: HUB_CODE})
     assert entry.options[CONF_PARCELS] == []
+
+
+async def test_untrack_parcel_forgets_the_contents_of_a_hub_that_is_not_loaded(
+    hass, hass_storage
+):
+    entry = await _setup(hass, [HUB_CODE])
+    await _call(
+        hass,
+        "update_contents",
+        {CONF_TRACKING_CODE: HUB_CODE, "contents": "Running shoes"},
+    )
+    store = _store(entry)
+    await store._store.async_save(store._data_to_save())
+    entry.mock_state(hass, ConfigEntryState.SETUP_RETRY)
+    await _call(hass, "untrack_parcel", {CONF_TRACKING_CODE: HUB_CODE})
+    assert entry.options[CONF_PARCELS] == []
+    assert hass_storage[STORE_KEY % entry.entry_id]["data"]["by_code"] == {}
+    fresh = ContentsStore(hass, entry.entry_id)
+    await fresh.async_load()
+    assert fresh.get(HUB_CODE) is None
+
+    entry.mock_state(hass, ConfigEntryState.LOADED)
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    with _polls():
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+    await _call(hass, "track_parcel", {CONF_TRACKING_CODE: HUB_CODE})
+    assert _contents(entry, HUB_CODE) is None
 
 
 async def test_a_stored_value_survives_a_restart_of_the_entry(hass, hass_storage):
