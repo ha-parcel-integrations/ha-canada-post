@@ -50,6 +50,7 @@ A custom Home Assistant integration that tracks your [Canada Post](https://www.c
 - **Tracking codes:** a Canada Post PIN (11, 12 or 16 digits), an international tracking number (such as `RN123456789CA`) or the number on a delivery notice card. No account needed.
 - **Account:** your Canada Post username and password. Accounts with two-step verification switched on are not supported. Your password is used once to sign in and is never stored.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -65,6 +66,7 @@ Or click the button below to open it directly in the Marketplace:
 ### Manual
 
 Copy `custom_components/canada_post` into your `config/custom_components/` folder and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
