@@ -52,7 +52,7 @@ decisions only.
 **Structure, options flow, dynamic polling and module layout are suite-wide**
 and identical in every carrier — the authoritative spec is
 [`ha-carrier-template/scaffold/CLAUDE.md`](https://github.com/ha-parcel-integrations/ha-carrier-template/blob/main/scaffold/CLAUDE.md).
-This repo follows it, with the two-source layout of `ha-bpost`.
+This repo follows it, with a two-source layout.
 
 **Confirmed on real data; the WARNING net stays for what is still unseen.**
 The tracking payload is confirmed on real parcels (in transit, returned,
@@ -69,7 +69,7 @@ type that history cannot resolve, and an unexpected list-item shape.
 `entry.data[CONF_SOURCE]` (`tracking` / `account`) is read at every dispatch
 site (`__init__.py`, `sensor.py` via the coordinator, `services.py`,
 `config_flow.py`); there is no default, because no entry predates the key.
-- **Unlike bpost, the sources share one normaliser.** The account list carries
+- **The sources share one normaliser.** The account list carries
   identifiers only, so the account coordinator fetches each parcel through
   `tracking/api.py` and normalises through `tracking/parcels.normalize_parcel`.
   Sign-in, tokens and the list call stay in `account/`; nothing else crosses.
