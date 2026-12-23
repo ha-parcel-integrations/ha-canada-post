@@ -212,10 +212,19 @@ class CanadaPostCoordinator(DataUpdateCoordinator[list[dict]]):
 
     @callback
     def async_reapply_contents(self) -> None:
-        """Show the stored contents on the parcels already held, without a poll."""
-        for parcel in (*(self.data or []), *self.delivered):
-            parcel["contents"] = None
-            self._apply_contents(parcel)
+        """Show the stored contents on the parcels already held, without a poll.
+
+        Publishes new dicts: Home Assistant's current states hold the old ones,
+        so changing those in place would look like no change at all.
+        """
+        self.data = [
+            self._apply_contents({**parcel, "contents": None})
+            for parcel in self.data or []
+        ]
+        self.delivered = [
+            self._apply_contents({**parcel, "contents": None})
+            for parcel in self.delivered
+        ]
         self.async_update_listeners()
 
     @property
