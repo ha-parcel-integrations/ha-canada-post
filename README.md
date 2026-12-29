@@ -132,7 +132,7 @@ Standard HA removal applies: **Settings → Devices & Services → Canada Post �
 | `calendar.canada_post_deliveries` | Read-only calendar of expected deliveries, no extra API calls |
 | `sensor.canada_post_last_successful_update` | Diagnostic: when Canada Post was last polled successfully |
 
-An account entry's device is named after the login (`Canada Post (<username>)`), so its entity IDs carry the username, e.g. `sensor.canada_post_<username>_incoming_parcels`.
+An account entry's device is named `Canada Post account`, so its entity IDs start with `canada_post_account`, e.g. `sensor.canada_post_account_incoming_parcels`. With several accounts, rename the devices to tell them apart. Entities created before 2.0.2 keep their old entity IDs.
 
 A delivered parcel moves from its per-parcel sensor to the delivered sensor automatically.
 
