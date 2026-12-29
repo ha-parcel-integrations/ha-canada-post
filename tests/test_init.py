@@ -234,14 +234,11 @@ async def test_account_setup_registers_no_services_and_sensors_work(hass):
         assert entry.state is ConfigEntryState.LOADED
         # The device is named after the login, so two accounts stay apart.
         assert (
-            hass.states.get("sensor.canada_post_me_example_com_incoming_parcels").state
-            == "1"
+            hass.states.get("sensor.canada_post_account_incoming_parcels").state == "1"
         )
         assert not hass.services.has_service(DOMAIN, "track_parcel")
         # The owner's own label names the per-parcel sensor.
-        assert (
-            hass.states.get("sensor.canada_post_me_example_com_parcel_gift") is not None
-        )
+        assert hass.states.get("sensor.canada_post_account_parcel_gift") is not None
 
         assert await hass.config_entries.async_unload(entry.entry_id)
     assert entry.state is ConfigEntryState.NOT_LOADED

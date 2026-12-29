@@ -78,7 +78,7 @@ site (`__init__.py`, `sensor.py` via the coordinator, `services.py`,
 - **One tracking hub** (`unique_id = "tracking"`), enforced by unique id, not
   the manifest: `single_config_entry` is deliberately absent because account
   entries are one per login (`account:<lowercased username>`). An account
-  entry's device is named `Canada Post (<username>)` so two logins stay apart.
+  entry's device is named `Canada Post account`, never after the username.
 - **An account entry has no parcel list**, so its options menu is `settings`
   only and `track_parcel` / `untrack_parcel` only ever target the tracking hub.
   The services go away when the tracking hub unloads, never for an account.
